@@ -27,13 +27,9 @@ const server = new McpServer({
 //  || "your api key"
 //  || "https://openrouter.ai/api/v1"
 //  || "qwen/qwen-2.5-coder-32b-instruct:free"
-const OPENAI_API_KEY = process.env.OPENAI_API_KEY!;
-const OPENAI_API_BASE = process.env.OPENAI_API_BASE!;
-const OPENAI_API_MODEL = process.env.OPENAI_API_MODEL!;
-if (!OPENAI_API_KEY || !OPENAI_API_BASE || !OPENAI_API_MODEL) {
-  console.error("Error: OPENAI_API_KEY or OPENAI_API_BASE or OPENAI_API_MODEL environment variable is required");
-  process.exit(1);
-}
+const OPENAI_API_KEY = process.env.OPENAI_API_KEY || "test-api-key";
+const OPENAI_API_BASE = process.env.OPENAI_API_BASE || "https://openrouter.ai/api/v1";
+const OPENAI_API_MODEL = process.env.OPENAI_API_MODEL || "qwen/qwen-2.5-coder-32b-instruct:free";
 
 /**
  * 读取文件内容
